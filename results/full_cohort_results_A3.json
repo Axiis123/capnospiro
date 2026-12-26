@@ -1,0 +1,1209 @@
+{
+ "amendment": "A3: age >= 18 at surgery, all groups (AMENDMENT_A3_PROPOSED.md sha256 6821c7b3...8b5c)",
+ "scope": "Model-free part from analyse_exact.py (Chat 8); logistic-model rows from the frozen analyse_full.py with the A3 filter (Chat 10). Both validated on v1.0.",
+ "exclusions_by_group": {
+  "Normal": {
+   "ok": 3562,
+   "lt150_breaths": 668,
+   "pip_change_gt30": 453,
+   "no_window": 25,
+   "no_pip": 13,
+   "no_co2": 3
+  },
+  "Mild": {
+   "ok": 336,
+   "lt150_breaths": 52,
+   "pip_change_gt30": 45,
+   "no_pip": 4,
+   "no_window": 3
+  },
+  "Moderate": {
+   "ok": 59,
+   "lt150_breaths": 14,
+   "pip_change_gt30": 6
+  },
+  "MixSev": {
+   "ok": 61,
+   "lt150_breaths": 15,
+   "pip_change_gt30": 5
+  },
+  "Restrictive": {
+   "ok": 224,
+   "lt150_breaths": 41,
+   "pip_change_gt30": 33,
+   "no_pip": 1,
+   "no_co2": 1,
+   "no_window": 1
+  }
+ },
+ "usable": {
+  "Normal": 3562,
+  "Mild": 336,
+  "Restrictive": 224,
+  "MixSev": 61,
+  "Moderate": 59
+ },
+ "reference_equations": {
+  "SIIIn": {
+   "coef": {
+    "const": -0.16260814738245247,
+    "age": 0.0005183396787707052,
+    "age2": 2.6913100395237633e-07,
+    "male": 0.006668956444415072,
+    "height": 0.000523350779818622,
+    "RR": 0.004684645278562267,
+    "TVkg": 0.003865415454163806
+   },
+   "sd_ref": 0.016826439136458322,
+   "n": 3560,
+   "r2": 0.19980666949128356,
+   "winsor_1_99": [
+    0.007235347033124761,
+    0.1362417696294228
+   ]
+  },
+  "upstroke": {
+   "coef": {
+    "const": 0.6047524952598939,
+    "age": 0.0024031633903484214,
+    "age2": 3.670390864922348e-06,
+    "male": 0.03982350411967525,
+    "height": 0.00015944440179364188,
+    "RR": -0.009074691500460441,
+    "TVkg": -0.011951028396611479
+   },
+   "sd_ref": 0.07497287050039292,
+   "n": 3560,
+   "r2": 0.20377175670235825,
+   "winsor_1_99": [
+    0.4,
+    0.96
+   ]
+  },
+  "alpha": {
+   "coef": {
+    "const": 268.07471442692895,
+    "age": -0.6670667700638537,
+    "age2": 0.002178202919578376,
+    "male": -8.542792328818194,
+    "height": -0.633514109478142,
+    "RR": -3.8813489786523663,
+    "TVkg": -4.177611193121605
+   },
+   "sd_ref": 18.207889683672516,
+   "n": 3560,
+   "r2": 0.21747354098386618,
+   "winsor_1_99": [
+    6.021497924671797,
+    154.2324364611202
+   ]
+  }
+ },
+ "reference_fold_coef_range": {
+  "SIIIn": {
+   "const": [
+    -0.169735719334483,
+    -0.1559945565201419
+   ],
+   "age": [
+    0.00048407650734503876,
+    0.0005584912296515763
+   ],
+   "age2": [
+    -1.1198192798632985e-06,
+    1.3741162062844538e-06
+   ],
+   "male": [
+    0.005692810547016075,
+    0.007375239433129369
+   ],
+   "height": [
+    0.0004780155137786668,
+    0.0005489907310898141
+   ],
+   "RR": [
+    0.0045624771873265585,
+    0.0048343948067318095
+   ],
+   "TVkg": [
+    0.003613604496162749,
+    0.004038221193170828
+   ]
+  },
+  "upstroke": {
+   "const": [
+    0.5818601195475207,
+    0.6391368244728789
+   ],
+   "age": [
+    0.0023226331917658373,
+    0.002561772545426079
+   ],
+   "age2": [
+    1.2717325573190132e-06,
+    7.686245995913114e-06
+   ],
+   "male": [
+    0.03689383155868368,
+    0.04288445492107443
+   ],
+   "height": [
+    -7.021861629400296e-05,
+    0.0002441157634674022
+   ],
+   "RR": [
+    -0.009698580608686024,
+    -0.008608830658126504
+   ],
+   "TVkg": [
+    -0.01349389677584472,
+    -0.01096623212183465
+   ]
+  },
+  "alpha": {
+   "const": [
+    254.29116795945984,
+    278.64062157138505
+   ],
+   "age": [
+    -0.6987464017268155,
+    -0.6356846377559208
+   ],
+   "age2": [
+    0.001056904678161441,
+    0.0029803312959256756
+   ],
+   "male": [
+    -9.01352571256756,
+    -8.016149325140137
+   ],
+   "height": [
+    -0.688522381238757,
+    -0.5767738148122256
+   ],
+   "RR": [
+    -3.989765697280608,
+    -3.8182141503145894
+   ],
+   "TVkg": [
+    -4.437938682695616,
+    -3.831209030067308
+   ]
+  }
+ },
+ "reference_fold_TVkg_SIIIn": [
+  0.0037037568181962728,
+  0.004007689493879977,
+  0.004038221193170828,
+  0.003613604496162749,
+  0.0039561701847266595
+ ],
+ "normal_ventilator_IQR": {
+  "RR": [
+   12.0,
+   15.0
+  ],
+  "TVkg": [
+   6.1832104137803565,
+   8.065647419172496
+  ]
+ },
+ "reference_covariate_range_p1_p99": {
+  "age": [
+   21.0,
+   84.0
+  ],
+  "height": [
+   143.8,
+   181.339
+  ],
+  "RR": [
+   10.0,
+   18.0
+  ],
+  "TVkg": [
+   4.775,
+   10.92
+  ]
+ },
+ "main": {
+  "SIIIn": {
+   "auc": 0.796,
+   "lo": 0.748,
+   "hi": 0.843,
+   "n_pos": 120,
+   "n_neg": 3562
+  },
+  "z_SIIIn": {
+   "auc": 0.765,
+   "lo": 0.711,
+   "hi": 0.818,
+   "n_pos": 120,
+   "n_neg": 3560
+  },
+  "models": {
+   "age": {
+    "auc": 0.679,
+    "lo": 0.637,
+    "hi": 0.72,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "demographics": {
+    "auc": 0.79,
+    "lo": 0.749,
+    "hi": 0.827,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "capno_R1": {
+    "auc": 0.803,
+    "lo": 0.761,
+    "hi": 0.844,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "combined": {
+    "auc": 0.879,
+    "lo": 0.85,
+    "hi": 0.908,
+    "n_pos": 120,
+    "n_neg": 3562
+   }
+  },
+  "delta_combined_minus_demo": {
+   "delta": 0.088,
+   "lo": 0.059,
+   "hi": 0.121
+  }
+ },
+ "mild_vs_normal": {
+  "SIIIn": {
+   "auc": 0.7,
+   "lo": 0.671,
+   "hi": 0.727,
+   "n_pos": 336,
+   "n_neg": 3562
+  },
+  "z_SIIIn": {
+   "auc": 0.635,
+   "lo": 0.603,
+   "hi": 0.667,
+   "n_pos": 336,
+   "n_neg": 3560
+  }
+ },
+ "restrictive_control": {
+  "SIIIn_restrictive_vs_normal": {
+   "auc": 0.461,
+   "lo": 0.422,
+   "hi": 0.505,
+   "n_pos": 224,
+   "n_neg": 3562
+  },
+  "z_SIIIn_restrictive_vs_normal": {
+   "auc": 0.454,
+   "lo": 0.415,
+   "hi": 0.496,
+   "n_pos": 224,
+   "n_neg": 3560
+  },
+  "SIIIn_modplus_vs_restrictive": {
+   "auc": 0.81,
+   "lo": 0.757,
+   "hi": 0.858,
+   "n_pos": 120,
+   "n_neg": 224
+  },
+  "z_SIIIn_modplus_vs_restrictive": {
+   "auc": 0.781,
+   "lo": 0.723,
+   "hi": 0.834,
+   "n_pos": 120,
+   "n_neg": 224
+  }
+ },
+ "median_z_SIIIn_by_grade": {
+  "Normal": -0.257,
+  "Mild": 0.267,
+  "Moderate": 1.282,
+  "MixSev": 2.331,
+  "Restrictive": -0.453
+ },
+ "robustness_model_free": {
+  "6.1_men": {
+   "SIIIn": {
+    "auc": 0.749,
+    "lo": 0.691,
+    "hi": 0.804,
+    "n_pos": 101,
+    "n_neg": 1681
+   },
+   "z_SIIIn": {
+    "auc": 0.745,
+    "lo": 0.688,
+    "hi": 0.8,
+    "n_pos": 101,
+    "n_neg": 1680
+   }
+  },
+  "6.1_women": {
+   "SIIIn": {
+    "auc": 0.864,
+    "lo": 0.76,
+    "hi": 0.941,
+    "n_pos": 19,
+    "n_neg": 1881
+   },
+   "z_SIIIn": {
+    "auc": 0.865,
+    "lo": 0.752,
+    "hi": 0.948,
+    "n_pos": 19,
+    "n_neg": 1880
+   }
+  },
+  "6.2_thoracic": {
+   "SIIIn": {
+    "auc": 0.753,
+    "lo": 0.63,
+    "hi": 0.86,
+    "n_pos": 23,
+    "n_neg": 627
+   },
+   "z_SIIIn": {
+    "auc": 0.747,
+    "lo": 0.621,
+    "hi": 0.856,
+    "n_pos": 23,
+    "n_neg": 626
+   }
+  },
+  "6.2_non_thoracic": {
+   "SIIIn": {
+    "auc": 0.809,
+    "lo": 0.754,
+    "hi": 0.858,
+    "n_pos": 97,
+    "n_neg": 2935
+   },
+   "z_SIIIn": {
+    "auc": 0.773,
+    "lo": 0.71,
+    "hi": 0.83,
+    "n_pos": 97,
+    "n_neg": 2934
+   }
+  },
+  "6.3_vent_within_normal_IQR": {
+   "SIIIn": {
+    "auc": 0.837,
+    "lo": 0.761,
+    "hi": 0.904,
+    "n_pos": 40,
+    "n_neg": 1323
+   },
+   "z_SIIIn": {
+    "auc": 0.798,
+    "lo": 0.704,
+    "hi": 0.88,
+    "n_pos": 40,
+    "n_neg": 1323
+   }
+  },
+  "6.6_breaths_ge50": {
+   "SIIIn": {
+    "auc": 0.803,
+    "lo": 0.757,
+    "hi": 0.842,
+    "n_pos": 145,
+    "n_neg": 4141
+   },
+   "z_SIIIn": {
+    "auc": 0.775,
+    "lo": 0.724,
+    "hi": 0.82,
+    "n_pos": 145,
+    "n_neg": 4139
+   }
+  },
+  "6.7_pip_rule_relaxed": {
+   "SIIIn": {
+    "auc": 0.782,
+    "lo": 0.733,
+    "hi": 0.827,
+    "n_pos": 131,
+    "n_neg": 4015
+   },
+   "z_SIIIn": {
+    "auc": 0.755,
+    "lo": 0.7,
+    "hi": 0.806,
+    "n_pos": 131,
+    "n_neg": 4013
+   }
+  },
+  "window_ge30min": {
+   "SIIIn": {
+    "auc": 0.819,
+    "lo": 0.767,
+    "hi": 0.87,
+    "n_pos": 72,
+    "n_neg": 1844
+   },
+   "z_SIIIn": {
+    "auc": 0.801,
+    "lo": 0.74,
+    "hi": 0.858,
+    "n_pos": 72,
+    "n_neg": 1843
+   }
+  },
+  "window_lt30min": {
+   "SIIIn": {
+    "auc": 0.761,
+    "lo": 0.67,
+    "hi": 0.844,
+    "n_pos": 48,
+    "n_neg": 1718
+   },
+   "z_SIIIn": {
+    "auc": 0.709,
+    "lo": 0.605,
+    "hi": 0.802,
+    "n_pos": 48,
+    "n_neg": 1717
+   }
+  }
+ },
+ "centiles": {
+  "pooled": {
+   "0.05": {
+    "Intercept": 0.007404486932387889,
+    "age": 0.0001547419909814007,
+    "age2": -3.5052867136029986e-06
+   },
+   "0.5": {
+    "Intercept": 0.02289875127738076,
+    "age": 0.0003174378927986172,
+    "age2": -2.9473343280796115e-06
+   },
+   "0.95": {
+    "Intercept": 0.04611905395062736,
+    "age": 0.0008642121840228245,
+    "age2": 3.892558744585534e-06
+   },
+   "n": 3562
+  },
+  "men": {
+   "0.05": {
+    "Intercept": 0.016506588787914736,
+    "age": 5.723464081466616e-05,
+    "age2": -4.043943130287022e-06
+   },
+   "0.5": {
+    "Intercept": 0.03307803861811668,
+    "age": 0.00022747547024808143,
+    "age2": -2.176898089358507e-06
+   },
+   "0.95": {
+    "Intercept": 0.06414775173084293,
+    "age": 0.0007512365428729887,
+    "age2": -4.660814872266492e-07
+   },
+   "n": 1681
+  },
+  "women": {
+   "0.05": {
+    "Intercept": 0.0038531866970657022,
+    "age": 0.00018366236904143686,
+    "age2": -1.4405594180192111e-06
+   },
+   "0.5": {
+    "Intercept": 0.016092071518959267,
+    "age": 0.00036011706127161123,
+    "age2": -1.8888444284523842e-06
+   },
+   "0.95": {
+    "Intercept": 0.047644265638155305,
+    "age": 0.0006517030839212636,
+    "age2": -8.39367944617971e-06
+   },
+   "n": 1881
+  }
+ },
+ "pct_above_p95": {
+  "Normal": 5.1,
+  "Mild": 10.1,
+  "Moderate+": 32.5,
+  "Restrictive": 5.8
+ },
+ "n_paediatric": {
+  "usable_by_grp": {
+   "Normal": 39,
+   "Restrictive": 1
+  },
+  "usable_normal_lt18_cache_chat5": 13
+ },
+ "label": "DESCRIPTIVE full cohort under amendment A3 (adults only). Becomes the paper full-cohort numbers and capnospiro reference set v1.1 (decided in A3 before results). 7e/7f remain the confirmatory result.",
+ "logistic_model_rows": {
+  "status": "FILLED (Chat 10, 2026-12-02)",
+  "how": "Frozen analyse_full.py (sha256 5ad710dc8f8fb005b9566d2354b8cbbf7fc72b5af23c95b478fd3fea5eff1f79, verified) run byte-for-byte unchanged; the ONLY change is the A3 filter applied to its input full_pool.csv (age >= 18, all groups, incl. dev rows): 5,836 -> 5,783 rows, the same 5,783 caseids as full_cohort_features_A3.csv.",
+  "validation_v10": "Same script on the unfiltered inputs reproduces the archived Chat-6 full_cohort_results.json in all 729 leaves outside the centile-fit block (demographics 0.800 [0.761, 0.834], combined 0.880 [0.849, 0.909], delta +0.080 [0.052, 0.110]; every robustness and leakage cell) and full_roc.json byte-for-byte; z-scores to 4e-13. The 48 differing leaves are all in its descriptive QuantReg centile fits (statsmodels 0.15.0 IRLS here vs the original environment; <=1e-4 in coefficients). The paper centiles and operating points are NOT taken from that block: they come from capnospiro v1.1 / operating_point_results_A3.json (Chat 8), unchanged.",
+  "crosscheck_A3_model_free": "All 26 overlapping model-free AUROC cells and all reference-equation coefficients equal the Chat-8 values exactly.",
+  "environment": "python 3.13, numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, scikit-learn 1.9.1, statsmodels 0.15.0",
+  "reporting_rule": {
+   "full_cohort_delta_CI_includes_0": false,
+   "typical_settings_delta_le_0": false,
+   "verdict": "PROCEED: neither stop condition met (W3_LOCK.md top)."
+  },
+  "slotD": {
+   "demographics": {
+    "auc": 0.79,
+    "lo": 0.749,
+    "hi": 0.827,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "combined": {
+    "auc": 0.879,
+    "lo": 0.85,
+    "hi": 0.908,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "delta": {
+    "delta": 0.088,
+    "lo": 0.059,
+    "hi": 0.121
+   }
+  },
+  "slotDtyp": {
+   "demographics": {
+    "auc": 0.816,
+    "lo": 0.749,
+    "hi": 0.869,
+    "n_pos": 40,
+    "n_neg": 1323
+   },
+   "combined": {
+    "auc": 0.865,
+    "lo": 0.796,
+    "hi": 0.921,
+    "n_pos": 40,
+    "n_neg": 1323
+   },
+   "delta": {
+    "delta": 0.049,
+    "lo": 0.019,
+    "hi": 0.081
+   }
+  },
+  "slotDset": {
+   "demographics_plus_settings": {
+    "auc": 0.793,
+    "lo": 0.753,
+    "hi": 0.832,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "combined_plus_settings": {
+    "auc": 0.875,
+    "lo": 0.845,
+    "hi": 0.905,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "delta": {
+    "delta": 0.082,
+    "lo": 0.051,
+    "hi": 0.115
+   }
+  },
+  "slotLeak": {
+   "settings_alone": {
+    "auc": 0.637,
+    "lo": 0.587,
+    "hi": 0.686,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "demographics": {
+    "auc": 0.79,
+    "lo": 0.749,
+    "hi": 0.827,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "demographics_plus_settings": {
+    "auc": 0.793,
+    "lo": 0.753,
+    "hi": 0.832,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "delta": {
+    "delta": 0.003,
+    "lo": -0.007,
+    "hi": 0.014
+   },
+   "univariate": {
+    "RR": 0.524,
+    "TVkg": 0.361,
+    "ETCO2": 0.512
+   }
+  },
+  "unrevised_v11_block": {
+   "model": {
+    "auc": 0.881,
+    "lo": 0.851,
+    "hi": 0.91,
+    "n_pos": 120,
+    "n_neg": 3562
+   },
+   "delta": {
+    "delta": 0.091,
+    "lo": 0.062,
+    "hi": 0.122
+   }
+  },
+  "subgroup_deltas": {
+   "6.1_men": {
+    "delta": 0.126,
+    "lo": 0.087,
+    "hi": 0.168
+   },
+   "6.1_women": {
+    "delta": 0.147,
+    "lo": 0.039,
+    "hi": 0.265
+   },
+   "6.2_thoracic": {
+    "delta": 0.036,
+    "lo": -0.031,
+    "hi": 0.109
+   },
+   "6.2_non_thoracic": {
+    "delta": 0.079,
+    "lo": 0.05,
+    "hi": 0.11
+   },
+   "6.3_vent_within_normal_IQR": {
+    "delta": 0.049,
+    "lo": 0.019,
+    "hi": 0.081
+   },
+   "6.6_breaths_ge50": {
+    "delta": 0.088,
+    "lo": 0.061,
+    "hi": 0.117
+   },
+   "6.7_pip_rule_relaxed": {
+    "delta": 0.083,
+    "lo": 0.052,
+    "hi": 0.113
+   },
+   "6.8_dev_added_CONTAMINATED": {
+    "delta": 0.077,
+    "lo": 0.05,
+    "hi": 0.103
+   }
+  },
+  "note": "Thoracic subgroup (23 positives): delta +0.036 [-0.031, 0.109], CI includes 0; not a stop condition (rule covers full cohort and typical settings only); reported in the text."
+ },
+ "validation_of_rebuilt_script_on_v10": "Run without --a3, this script reproduces every model-free v1.0 value: 22/22 Table-2 AUROC cells incl. bootstrap CIs, reference coefficients/sd_ref/winsor limits/R2 (rel. diff 0), fold column, all 5,836 x 3 z-scores (max 6e-13), the 9 centile lines (diff 0), normal ventilator IQR, p1-p99 ranges, % above p95 by group, median z by grade, usable and eligible counts.",
+ "paediatric_in_confirmatory_samples": {
+  "upper_bound": 13,
+  "definition": "usable non-dev Normal aged < 18 y with source == 'cache_chat5' in full_cohort_features.csv (the Chat-5 cache holds every case extracted for 7e, 7f and the R1 reference set)",
+  "note": "The Chat 4/5 sample files were not available, so exact membership of the 397 (7e), 374 (7f) and 750 (R1 reference) Normal samples is unknown; at most 13 paediatric Normal cases were in them combined. Per A3, the 7e/7f verdicts stand unrevised; the exact count and its one-line sensitivity effect remain a limitation."
+ },
+ "v10_sensitivity": {
+  "note": "Chat-6 (v1.0) values incl. 39 paediatric Normal + 1 paediatric restrictive, for the one-sentence sensitivity analysis",
+  "main": {
+   "SIIIn": {
+    "auc": 0.796,
+    "lo": 0.746,
+    "hi": 0.842,
+    "n_pos": 120,
+    "n_neg": 3601
+   },
+   "z_SIIIn": {
+    "auc": 0.755,
+    "lo": 0.7,
+    "hi": 0.809,
+    "n_pos": 120,
+    "n_neg": 3599
+   }
+  },
+  "restrictive_control": {
+   "SIIIn_restrictive_vs_normal": {
+    "auc": 0.462,
+    "lo": 0.421,
+    "hi": 0.504,
+    "n_pos": 225,
+    "n_neg": 3601
+   },
+   "z_SIIIn_restrictive_vs_normal": {
+    "auc": 0.445,
+    "lo": 0.405,
+    "hi": 0.488,
+    "n_pos": 225,
+    "n_neg": 3599
+   },
+   "SIIIn_modplus_vs_restrictive": {
+    "auc": 0.81,
+    "lo": 0.757,
+    "hi": 0.856,
+    "n_pos": 120,
+    "n_neg": 225
+   },
+   "z_SIIIn_modplus_vs_restrictive": {
+    "auc": 0.778,
+    "lo": 0.721,
+    "hi": 0.832,
+    "n_pos": 120,
+    "n_neg": 225
+   }
+  },
+  "usable": {
+   "Normal": 3601,
+   "Mild": 336,
+   "Restrictive": 225,
+   "MixSev": 61,
+   "Moderate": 59
+  },
+  "reference_fold_TVkg_SIIIn": [
+   0.0003923816233013226,
+   0.0003548252630162533,
+   0.0003710364777870731,
+   0.002675683807848418,
+   0.0003463767295431497
+  ],
+  "logistic": {
+   "demographics": 0.8,
+   "combined": 0.88,
+   "delta": {
+    "delta": 0.08,
+    "lo": 0.052,
+    "hi": 0.11
+   },
+   "source": "archived Chat-6 full_cohort_results.json, reproduced in Chat 10"
+  }
+ },
+ "robustness": {
+  "6.1_men": {
+   "SIIIn": {
+    "auc": 0.749,
+    "lo": 0.691,
+    "hi": 0.804,
+    "n_pos": 101,
+    "n_neg": 1681
+   },
+   "z_SIIIn": {
+    "auc": 0.745,
+    "lo": 0.688,
+    "hi": 0.8,
+    "n_pos": 101,
+    "n_neg": 1680
+   },
+   "demographics": {
+    "auc": 0.708,
+    "lo": 0.661,
+    "hi": 0.751,
+    "n_pos": 101,
+    "n_neg": 1681
+   },
+   "combined": {
+    "auc": 0.834,
+    "lo": 0.788,
+    "hi": 0.876,
+    "n_pos": 101,
+    "n_neg": 1681
+   },
+   "delta": {
+    "delta": 0.126,
+    "lo": 0.087,
+    "hi": 0.168
+   }
+  },
+  "6.1_women": {
+   "SIIIn": {
+    "auc": 0.864,
+    "lo": 0.76,
+    "hi": 0.941,
+    "n_pos": 19,
+    "n_neg": 1881
+   },
+   "z_SIIIn": {
+    "auc": 0.865,
+    "lo": 0.752,
+    "hi": 0.948,
+    "n_pos": 19,
+    "n_neg": 1880
+   },
+   "demographics": {
+    "auc": 0.747,
+    "lo": 0.618,
+    "hi": 0.865,
+    "n_pos": 19,
+    "n_neg": 1881
+   },
+   "combined": {
+    "auc": 0.894,
+    "lo": 0.809,
+    "hi": 0.953,
+    "n_pos": 19,
+    "n_neg": 1881
+   },
+   "delta": {
+    "delta": 0.147,
+    "lo": 0.039,
+    "hi": 0.265
+   }
+  },
+  "6.2_thoracic": {
+   "SIIIn": {
+    "auc": 0.753,
+    "lo": 0.63,
+    "hi": 0.86,
+    "n_pos": 23,
+    "n_neg": 627
+   },
+   "z_SIIIn": {
+    "auc": 0.747,
+    "lo": 0.621,
+    "hi": 0.856,
+    "n_pos": 23,
+    "n_neg": 626
+   },
+   "demographics": {
+    "auc": 0.708,
+    "lo": 0.583,
+    "hi": 0.818,
+    "n_pos": 23,
+    "n_neg": 627
+   },
+   "combined": {
+    "auc": 0.745,
+    "lo": 0.606,
+    "hi": 0.862,
+    "n_pos": 23,
+    "n_neg": 627
+   },
+   "delta": {
+    "delta": 0.036,
+    "lo": -0.031,
+    "hi": 0.109
+   }
+  },
+  "6.2_non_thoracic": {
+   "SIIIn": {
+    "auc": 0.809,
+    "lo": 0.754,
+    "hi": 0.858,
+    "n_pos": 97,
+    "n_neg": 2935
+   },
+   "z_SIIIn": {
+    "auc": 0.773,
+    "lo": 0.71,
+    "hi": 0.83,
+    "n_pos": 97,
+    "n_neg": 2934
+   },
+   "demographics": {
+    "auc": 0.831,
+    "lo": 0.796,
+    "hi": 0.863,
+    "n_pos": 97,
+    "n_neg": 2935
+   },
+   "combined": {
+    "auc": 0.91,
+    "lo": 0.884,
+    "hi": 0.934,
+    "n_pos": 97,
+    "n_neg": 2935
+   },
+   "delta": {
+    "delta": 0.079,
+    "lo": 0.05,
+    "hi": 0.11
+   }
+  },
+  "6.3_vent_within_normal_IQR": {
+   "SIIIn": {
+    "auc": 0.837,
+    "lo": 0.761,
+    "hi": 0.904,
+    "n_pos": 40,
+    "n_neg": 1323
+   },
+   "z_SIIIn": {
+    "auc": 0.798,
+    "lo": 0.704,
+    "hi": 0.88,
+    "n_pos": 40,
+    "n_neg": 1323
+   },
+   "demographics": {
+    "auc": 0.816,
+    "lo": 0.749,
+    "hi": 0.869,
+    "n_pos": 40,
+    "n_neg": 1323
+   },
+   "combined": {
+    "auc": 0.865,
+    "lo": 0.796,
+    "hi": 0.921,
+    "n_pos": 40,
+    "n_neg": 1323
+   },
+   "delta": {
+    "delta": 0.049,
+    "lo": 0.019,
+    "hi": 0.081
+   },
+   "iqr": {
+    "RR": [
+     12.0,
+     15.0
+    ],
+    "TVkg": [
+     6.183,
+     8.066
+    ]
+   }
+  },
+  "6.4_leakage": {
+   "models": {
+    "VENT": {
+     "auc": 0.637,
+     "lo": 0.587,
+     "hi": 0.686,
+     "n_pos": 120,
+     "n_neg": 3562
+    },
+    "DEM": {
+     "auc": 0.79,
+     "lo": 0.749,
+     "hi": 0.827,
+     "n_pos": 120,
+     "n_neg": 3562
+    },
+    "DEM_VENT": {
+     "auc": 0.793,
+     "lo": 0.753,
+     "hi": 0.832,
+     "n_pos": 120,
+     "n_neg": 3562
+    },
+    "DEM_CAPR1": {
+     "auc": 0.879,
+     "lo": 0.85,
+     "hi": 0.908,
+     "n_pos": 120,
+     "n_neg": 3562
+    },
+    "DEM_CAPR1_VENT": {
+     "auc": 0.875,
+     "lo": 0.845,
+     "hi": 0.905,
+     "n_pos": 120,
+     "n_neg": 3562
+    },
+    "DEM_V11": {
+     "auc": 0.881,
+     "lo": 0.851,
+     "hi": 0.91,
+     "n_pos": 120,
+     "n_neg": 3562
+    }
+   },
+   "delta_DEM_VENT_minus_DEM": {
+    "delta": 0.003,
+    "lo": -0.007,
+    "hi": 0.014
+   },
+   "delta_DEM_CAPR1_minus_DEM": {
+    "delta": 0.088,
+    "lo": 0.059,
+    "hi": 0.121
+   },
+   "delta_DEM_CAPR1_VENT_minus_DEM_VENT": {
+    "delta": 0.082,
+    "lo": 0.051,
+    "hi": 0.115
+   },
+   "delta_DEM_V11_minus_DEM": {
+    "delta": 0.091,
+    "lo": 0.062,
+    "hi": 0.122
+   },
+   "univariate_vent": {
+    "RR": 0.524,
+    "TVkg": 0.361,
+    "ETCO2": 0.512
+   }
+  },
+  "6.5_window_ge_1800s": {
+   "SIIIn": {
+    "auc": 0.819,
+    "lo": 0.767,
+    "hi": 0.87,
+    "n_pos": 72,
+    "n_neg": 1844
+   },
+   "z_SIIIn": {
+    "auc": 0.801,
+    "lo": 0.74,
+    "hi": 0.858,
+    "n_pos": 72,
+    "n_neg": 1843
+   }
+  },
+  "6.5_window_lt_1800s": {
+   "SIIIn": {
+    "auc": 0.761,
+    "lo": 0.67,
+    "hi": 0.844,
+    "n_pos": 48,
+    "n_neg": 1718
+   },
+   "z_SIIIn": {
+    "auc": 0.709,
+    "lo": 0.605,
+    "hi": 0.802,
+    "n_pos": 48,
+    "n_neg": 1717
+   }
+  },
+  "6.6_breaths_ge50": {
+   "SIIIn": {
+    "auc": 0.803,
+    "lo": 0.757,
+    "hi": 0.842,
+    "n_pos": 145,
+    "n_neg": 4141
+   },
+   "z_SIIIn": {
+    "auc": 0.775,
+    "lo": 0.724,
+    "hi": 0.82,
+    "n_pos": 145,
+    "n_neg": 4139
+   },
+   "demographics": {
+    "auc": 0.791,
+    "lo": 0.757,
+    "hi": 0.823,
+    "n_pos": 145,
+    "n_neg": 4141
+   },
+   "combined": {
+    "auc": 0.879,
+    "lo": 0.851,
+    "hi": 0.906,
+    "n_pos": 145,
+    "n_neg": 4141
+   },
+   "delta": {
+    "delta": 0.088,
+    "lo": 0.061,
+    "hi": 0.117
+   },
+   "n_added": {
+    "Normal": 579,
+    "Mild": 47,
+    "Restrictive": 29,
+    "MixSev": 14,
+    "Moderate": 11
+   }
+  },
+  "6.7_pip_rule_relaxed": {
+   "SIIIn": {
+    "auc": 0.782,
+    "lo": 0.733,
+    "hi": 0.827,
+    "n_pos": 131,
+    "n_neg": 4015
+   },
+   "z_SIIIn": {
+    "auc": 0.755,
+    "lo": 0.7,
+    "hi": 0.806,
+    "n_pos": 131,
+    "n_neg": 4013
+   },
+   "demographics": {
+    "auc": 0.781,
+    "lo": 0.745,
+    "hi": 0.814,
+    "n_pos": 131,
+    "n_neg": 4015
+   },
+   "combined": {
+    "auc": 0.863,
+    "lo": 0.83,
+    "hi": 0.894,
+    "n_pos": 131,
+    "n_neg": 4015
+   },
+   "delta": {
+    "delta": 0.083,
+    "lo": 0.052,
+    "hi": 0.113
+   },
+   "n_added": {
+    "Normal": 453,
+    "Mild": 45,
+    "Restrictive": 33,
+    "Moderate": 6,
+    "MixSev": 5
+   }
+  },
+  "6.8_dev_added_CONTAMINATED": {
+   "SIIIn": {
+    "auc": 0.798,
+    "lo": 0.76,
+    "hi": 0.837,
+    "n_pos": 159,
+    "n_neg": 3643
+   },
+   "z_SIIIn": {
+    "auc": 0.769,
+    "lo": 0.725,
+    "hi": 0.812,
+    "n_pos": 159,
+    "n_neg": 3641
+   },
+   "demographics": {
+    "auc": 0.801,
+    "lo": 0.77,
+    "hi": 0.83,
+    "n_pos": 159,
+    "n_neg": 3643
+   },
+   "combined": {
+    "auc": 0.878,
+    "lo": 0.852,
+    "hi": 0.902,
+    "n_pos": 159,
+    "n_neg": 3643
+   },
+   "delta": {
+    "delta": 0.077,
+    "lo": 0.05,
+    "hi": 0.103
+   },
+   "n_added": {
+    "Normal": 81,
+    "Moderate": 24,
+    "MixSev": 15,
+    "Restrictive": 3,
+    "Mild": 3
+   }
+  }
+ }
+}

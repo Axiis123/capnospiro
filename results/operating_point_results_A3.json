@@ -1,0 +1,245 @@
+{
+ "label": "DESCRIPTIVE. Pre-specified as descriptive in FULL_COHORT_PLAN.md 4.3 (sha256 da75b022...fa9c). No threshold tuned. Not part of the confirmatory chain (7e pilot -> 7f re-test).",
+ "rules": {
+  "centile_p95": "raw SIIIn > sex-specific Normal 95th centile line at the patient age (linear QuantReg on age, (age-60)^2; fitted on all 3,601 usable Normal, so Normal specificity is in-sample, ~0.95 by construction)",
+  "z_1645": "z_SIIIn >= 1.645 (locked rule, FULL_COHORT_PLAN.md 7); Normal z are 5-fold cross-fitted"
+ },
+ "flag_check_vs_7dp_json_coefficients": {
+  "n_cases_differing": 1,
+  "caseids": [
+   2199
+  ],
+  "note": "Flags with the full-precision package coefficients vs the 7-d.p. coefficients printed in full_cohort_results.json. Case 4607 (Normal, F, 90 y) lies within 1e-6 of the women 95th line (it is an interpolation point of the exact LP quantile fit); it is flagged by the package (residual +5e-7) and not by the rounded line. Effect: 1 of 3,601 Normal."
+ },
+ "bootstrap": "2,000 stratified resamples (positives and negatives separately), fresh numpy default_rng(2027) per comparison, percentile 2.5/97.5",
+ "pool_prevalence_modplus": 0.03276003276003276,
+ "centile_p95": {
+  "moderate_plus_vs_normal": {
+   "sens": {
+    "est": 0.325,
+    "lo": 0.242,
+    "hi": 0.408
+   },
+   "spec": {
+    "est": 0.949,
+    "lo": 0.942,
+    "hi": 0.956
+   },
+   "ppv": {
+    "est": 0.177,
+    "lo": 0.134,
+    "hi": 0.22
+   },
+   "npv": {
+    "est": 0.977,
+    "lo": 0.974,
+    "hi": 0.979
+   },
+   "ppv_pool": {
+    "est": 0.178,
+    "lo": 0.135,
+    "hi": 0.22
+   },
+   "npv_pool": {
+    "est": 0.976,
+    "lo": 0.974,
+    "hi": 0.979
+   },
+   "n_pos": 120,
+   "n_neg": 3562,
+   "sample_prev": 0.0326,
+   "tp": 39,
+   "fp": 181
+  },
+  "any_obstruction_vs_normal": {
+   "sens": {
+    "est": 0.16,
+    "lo": 0.127,
+    "hi": 0.193
+   },
+   "spec": {
+    "est": 0.949,
+    "lo": 0.941,
+    "hi": 0.956
+   },
+   "ppv": {
+    "est": 0.287,
+    "lo": 0.238,
+    "hi": 0.339
+   },
+   "npv": {
+    "est": 0.898,
+    "lo": 0.895,
+    "hi": 0.902
+   },
+   "n_pos": 456,
+   "n_neg": 3562,
+   "sample_prev": 0.1135,
+   "tp": 73,
+   "fp": 181
+  },
+  "pct_flagged": {
+   "Normal": {
+    "pct": 5.1,
+    "lo": 4.4,
+    "hi": 5.8,
+    "n": 3562
+   },
+   "Mild": {
+    "pct": 10.1,
+    "lo": 6.8,
+    "hi": 13.4,
+    "n": 336
+   },
+   "Moderate": {
+    "pct": 30.5,
+    "lo": 18.6,
+    "hi": 42.4,
+    "n": 59
+   },
+   "MixSev": {
+    "pct": 34.4,
+    "lo": 23.0,
+    "hi": 45.9,
+    "n": 61
+   },
+   "Moderate+": {
+    "pct": 32.5,
+    "lo": 24.2,
+    "hi": 40.9,
+    "n": 120
+   },
+   "Restrictive": {
+    "pct": 5.8,
+    "lo": 2.7,
+    "hi": 8.9,
+    "n": 224
+   }
+  }
+ },
+ "z_1645": {
+  "moderate_plus_vs_normal": {
+   "sens": {
+    "est": 0.508,
+    "lo": 0.417,
+    "hi": 0.592
+   },
+   "spec": {
+    "est": 0.89,
+    "lo": 0.879,
+    "hi": 0.9
+   },
+   "ppv": {
+    "est": 0.134,
+    "lo": 0.112,
+    "hi": 0.157
+   },
+   "npv": {
+    "est": 0.982,
+    "lo": 0.978,
+    "hi": 0.985
+   },
+   "ppv_pool": {
+    "est": 0.135,
+    "lo": 0.112,
+    "hi": 0.158
+   },
+   "npv_pool": {
+    "est": 0.982,
+    "lo": 0.978,
+    "hi": 0.985
+   },
+   "n_pos": 120,
+   "n_neg": 3560,
+   "sample_prev": 0.0326,
+   "tp": 61,
+   "fp": 393
+  },
+  "any_obstruction_vs_normal": {
+   "sens": {
+    "est": 0.329,
+    "lo": 0.287,
+    "hi": 0.371
+   },
+   "spec": {
+    "est": 0.89,
+    "lo": 0.88,
+    "hi": 0.9
+   },
+   "ppv": {
+    "est": 0.276,
+    "lo": 0.245,
+    "hi": 0.308
+   },
+   "npv": {
+    "est": 0.912,
+    "lo": 0.907,
+    "hi": 0.917
+   },
+   "n_pos": 456,
+   "n_neg": 3560,
+   "sample_prev": 0.1135,
+   "tp": 150,
+   "fp": 393
+  },
+  "pct_flagged": {
+   "Normal": {
+    "pct": 11.0,
+    "lo": 9.9,
+    "hi": 12.1,
+    "n": 3560
+   },
+   "Mild": {
+    "pct": 26.5,
+    "lo": 21.7,
+    "hi": 31.2,
+    "n": 336
+   },
+   "Moderate": {
+    "pct": 44.1,
+    "lo": 32.2,
+    "hi": 57.6,
+    "n": 59
+   },
+   "MixSev": {
+    "pct": 57.4,
+    "lo": 44.3,
+    "hi": 68.9,
+    "n": 61
+   },
+   "Moderate+": {
+    "pct": 50.8,
+    "lo": 42.5,
+    "hi": 60.0,
+    "n": 120
+   },
+   "Restrictive": {
+    "pct": 9.8,
+    "lo": 5.8,
+    "hi": 13.4,
+    "n": 224
+   }
+  }
+ },
+ "z_1645_matches_chat6_json": true,
+ "agreement": {
+  "Moderate+": {
+   "both": 39,
+   "centile_only": 0,
+   "z_only": 22,
+   "neither": 59
+  },
+  "Normal": {
+   "both": 175,
+   "centile_only": 6,
+   "z_only": 218,
+   "neither": 3161
+  }
+ },
+ "calibration_check_not_prespecified": {
+  "pct_normal_flagged_in_sample": 5.08,
+  "pct_normal_flagged_cross_fitted": 5.25,
+  "note": "5-fold cross-fitted 95th lines (folds = full_cohort_features.csv fold column). Shows the in-sample Normal flag rate is not optimistic."
+ },
+ "chat8_note": "Produced by the unchanged operating_point.py (sha256 519ebed2...c7c) with capnospiro reference set v1.1 (adults, A3). Two strings inside are typed into the script for v1.0 and are stale here: rules.centile_p95 says \"3,601 usable Normal\" (A3: 3,562), and the flag_check note describes case 4607; under A3 the one boundary case is 2199. The cross-check operating_point_z1645 comes from an independent implementation (shim.py), since analyse_full.py section 7 was not available. Validation: the same pipeline on v1.0 inputs reproduces the Chat-7 operating_point_results.json exactly except that the 7-d.p. rounding check lists 2 boundary cases (4607, 1759) instead of 1."
+}

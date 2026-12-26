@@ -1,0 +1,30 @@
+% Table 1 -- single column. Requires nothing beyond the IEEE template.
+\begin{table}[t]
+\caption{Cohort by preoperative pulmonary-function grade}
+\label{tab:cohort}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\hline
+ & NDA & Mild & Mod. & Mixed/ & Restr. \\
+ & & obstr. & obstr. & severe & \\
+\hline
+Eligible, n & 4,724 & 440 & 79 & 81 & 301 \\
+Usable, n & 3,562 & 336 & 59 & 61 & 224 \\
+Age, y & 58 & 70 & 66 & 65 & 58 \\
+\quad IQR & 48, 67 & 63, 75 & 60, 73 & 58, 70 & 42, 69 \\
+Male, \% & 47 & 84 & 88 & 80 & 58 \\
+Thoracic, \% & 18 & 12 & 14 & 25 & 19 \\
+TV, mL/kg PBW & 7.1 & 6.7 & 6.2 & 6.3 & 6.7 \\
+PIP / PEEP, mbar & 14 / 4 & 13 / 0 & 15 / 0 & 17 / 4 & 16 / 4 \\
+$S_{\mathrm{IIIn}}$, $10^{-2}$\,s$^{-1}$ & 4.0 & 5.9 & 7.5 & 9.5 & 3.8 \\
+\quad IQR & 2.7, 5.7 & 4.1, 8.3 & 6.0, 11.4 & 5.7, 11.6 & 2.4, 5.5 \\
+$z_{S_{\mathrm{IIIn}}}$ & $-$0.26 & 0.27 & 1.28 & 2.33 & $-$0.45 \\
+\hline
+\end{tabular*}\\[1pt]
+\parbox{\columnwidth}{\scriptsize Usable adults; medians (IQR below). Ventilator values: window medians;
+rate 13--14\,min$^{-1}$ and PEEP IQR 0--5\,mbar in every group. PBW, predicted body weight.
+$z_{S_{\mathrm{IIIn}}}$: adjustment-equation $z$ (NDA: 5-fold cross-fitted). NDA, no documented abnormality.}
+\end{table}

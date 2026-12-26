@@ -1,0 +1,40 @@
+% Table 2 -- spans both columns (table*). Requires nothing beyond the IEEE template.
+\begin{table*}[t]
+\caption{Discrimination of moderate-or-worse obstruction by the intraoperative capnogram (AUROC [95\% CI])}
+\label{tab:disc}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lcccccc@{}}
+\hline
+ & Pos/neg & Raw $S_{\mathrm{IIIn}}$ & $z_{S_{\mathrm{IIIn}}}$ & Demogr. & Combined & $\Delta$AUROC \\
+\hline
+\multicolumn{7}{@{}l}{\textit{A. Moderate+ vs no documented abnormality (NDA): pre-specified, self-locked chain}}\\
+Pilot (v1.1 block)$^{a}$ & 120/397 & 0.792 [0.742, 0.843] & -- & 0.800 & 0.879 & +0.078 [0.047, 0.114] \\
+Re-sample (R1 block)$^{a}$ & 120/374 & 0.786 [0.733, 0.837] & 0.754 & 0.785 & 0.869 & +0.085 [0.049, 0.120] \\
+\hline
+\multicolumn{7}{@{}l}{\textit{B. Moderate+ vs NDA: full cohort (descriptive) and robustness}}\\
+\textbf{Full cohort} & 120/3,562 & 0.796 [0.748, 0.843] & 0.765 & 0.790 & 0.879 & +0.088 [0.059, 0.121] \\
+\quad Men & 101/1,681 & 0.749 [0.691, 0.804] & 0.745 & 0.708 & 0.834 & +0.126 [0.087, 0.168] \\
+\quad Women & 19/1,881 & 0.864 [0.760, 0.941] & 0.865 & 0.747 & 0.894 & +0.147 [0.039, 0.265] \\
+\quad Thoracic surgery & 23/627 & 0.753 [0.630, 0.860] & 0.747 & 0.708 & 0.745 & +0.036 [$-$0.031, 0.109] \\
+\quad Non-thoracic surgery & 97/2,935 & 0.809 [0.754, 0.858] & 0.773 & 0.831 & 0.910 & +0.079 [0.050, 0.110] \\
+\quad Rate and TV/kg in NDA IQR$^{b}$ & 40/1,323 & 0.837 [0.761, 0.904] & 0.798 & 0.816 & 0.865 & +0.049 [0.019, 0.081] \\
+\quad Timing and PEEP in both models$^{c}$ & 120/3,562 & -- & 0.764 & 0.791 & 0.874 & +0.083 [0.052, 0.115] \\
+\hline
+\multicolumn{7}{@{}l}{\textit{C. Grade and specificity control (full cohort)}}\\
+Mild vs NDA & 336/3,562 & 0.700 [0.671, 0.727] & 0.635 [0.603, 0.667] & \multicolumn{3}{c}{} \\
+Restrictive vs NDA & 224/3,562 & 0.461 [0.422, 0.505] & 0.454 [0.415, 0.496] & \multicolumn{3}{c}{} \\
+\hline
+\multicolumn{7}{@{}l}{\textit{D. Operating points, moderate+ vs NDA (full cohort, fixed rules, descriptive; apparent values, as NDA includes untested patients)}}\\
+ & & Sensitivity & NDA not flagged & PPV & NPV$^{e}$ & Flagged: NDA / Restr., \% \\
+$z_{S_{\mathrm{IIIn}}}\ge1.645$ (locked rule) & 120/3,560 & 0.51 [0.42, 0.59] & 0.890 & 0.13 & 0.982 & 11.0 / 9.8 [5.8, 13.4] \\
+$>$ NDA 95th age/sex centile$^{d}$ & 120/3,562 & 0.33 [0.24, 0.41] & 0.949 & 0.18 & 0.977 & 5.1 / 5.8 [2.7, 8.9] \\
+\hline
+\multicolumn{7}{@{}p{\textwidth}@{}}{\scriptsize Raw $S_{\mathrm{IIIn}}$ and $z_{S_{\mathrm{IIIn}}}$: scores, no model fitted to the outcome. Demogr.: out-of-fold logistic regression on age, sex, BMI, ASA, department;
+Combined adds $z$ of $S_{\mathrm{IIIn}}$, upstroke and $\alpha$ and compliance/kg; $\Delta$ = Combined $-$ Demogr. CIs: 2,000 stratified resamples.
+The full cohort reuses the 120 positives of A. $^{a}$Pre-specified, self-locked. $^{b}$Rate 12--15 min$^{-1}$ and TV 6.2--8.1 mL/kg PBW (NDA IQR).
+$^{c}$Post hoc: rate, TV/kg, ETCO$_2$, expiratory time, I:E and PEEP. $^{d}$Cross-fitted lines flag 5.2\% of NDA. $^{e}$No-flag NPV: 0.967.}\\
+\end{tabular}
+\end{table*}

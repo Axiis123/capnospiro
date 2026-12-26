@@ -1,0 +1,307 @@
+{
+ "version": "v11",
+ "cap_block": [
+  "SIIIn",
+  "upstroke",
+  "alpha",
+  "ETCO2",
+  "plat_dur",
+  "RR",
+  "TVkg",
+  "Ckg"
+ ],
+ "exclusions": {
+  "Mild": {
+   "lt150_breaths": 26,
+   "no_pip": 3,
+   "no_window": 1,
+   "ok": 150,
+   "pip_change_gt30": 20
+  },
+  "Moderate+": {
+   "lt150_breaths": 29,
+   "no_pip": 0,
+   "no_window": 0,
+   "ok": 120,
+   "pip_change_gt30": 11
+  },
+  "Normal": {
+   "lt150_breaths": 72,
+   "no_pip": 0,
+   "no_window": 4,
+   "ok": 374,
+   "pip_change_gt30": 50
+  }
+ },
+ "usable": {
+  "Normal": 374,
+  "Mild": 150,
+  "Moderate+": 120
+ },
+ "reference_equations": {
+  "SIIIn": {
+   "n": 749,
+   "coef": {
+    "const": -0.130174,
+    "age": 0.000562,
+    "age2": 2e-06,
+    "male": 0.007542,
+    "height": 0.000325,
+    "RR": 0.004766,
+    "TVkg": 0.003291
+   },
+   "sd_robust": 0.017738,
+   "r2": 0.182
+  },
+  "upstroke": {
+   "n": 749,
+   "coef": {
+    "const": 0.604429,
+    "age": 0.002613,
+    "age2": 5e-06,
+    "male": 0.043517,
+    "height": 0.000119,
+    "RR": -0.008791,
+    "TVkg": -0.01337
+   },
+   "sd_robust": 0.074698,
+   "r2": 0.238
+  },
+  "alpha": {
+   "n": 749,
+   "coef": {
+    "const": 195.85451,
+    "age": -0.602856,
+    "age2": -0.002444,
+    "male": -9.257381,
+    "height": -0.266842,
+    "RR": -3.731595,
+    "TVkg": -3.142422
+   },
+   "sd_robust": 17.881354,
+   "r2": 0.2
+  }
+ },
+ "n_reference_ok": 750,
+ "reference_exclusions": {
+  "ok": 750,
+  "lt150_breaths": 140,
+  "pip_change_gt30": 102,
+  "no_pip": 5,
+  "no_co2": 2,
+  "no_window": 1
+ },
+ "SIIIn_auc": {
+  "auc": 0.786,
+  "lo": 0.733,
+  "hi": 0.837,
+  "n_pos": 120,
+  "n_neg": 374
+ },
+ "model_auc": {
+  "age": {
+   "auc": 0.689,
+   "lo": 0.639,
+   "hi": 0.738,
+   "n_pos": 120,
+   "n_neg": 374
+  },
+  "demographics": {
+   "auc": 0.785,
+   "lo": 0.739,
+   "hi": 0.826,
+   "n_pos": 120,
+   "n_neg": 374
+  },
+  "capno_vent": {
+   "auc": 0.823,
+   "lo": 0.78,
+   "hi": 0.862,
+   "n_pos": 120,
+   "n_neg": 374
+  },
+  "combined": {
+   "auc": 0.874,
+   "lo": 0.839,
+   "hi": 0.907,
+   "n_pos": 120,
+   "n_neg": 374
+  }
+ },
+ "delta_combined_minus_demo": {
+  "delta": 0.089,
+  "lo": 0.054,
+  "hi": 0.125
+ },
+ "delta_SIIIn_raw_vs_age": {
+  "delta": 0.095,
+  "lo": 0.027,
+  "hi": 0.159
+ },
+ "feature_auc_univariate": {
+  "SIIIn": 0.786,
+  "upstroke": 0.793,
+  "alpha": 0.205,
+  "ETCO2": 0.501,
+  "plat_dur": 0.465,
+  "RR": 0.499,
+  "TVkg": 0.384,
+  "Ckg": 0.323,
+  "age": 0.691,
+  "bmi": 0.447,
+  "PIP": 0.599
+ },
+ "S3_zSIIIn_alone": {
+  "auc": 0.754,
+  "lo": 0.697,
+  "hi": 0.81,
+  "n_pos": 120,
+  "n_neg": 374
+ },
+ "dose": {
+  "median_by_group": {
+   "Mild": 0.0591,
+   "Moderate+": 0.0828,
+   "Normal": 0.0415
+  },
+  "median_by_ordinal": {
+   "0": 0.0415,
+   "1": 0.0591,
+   "2": 0.0749,
+   "3": 0.0947
+  },
+  "n_by_ordinal": {
+   "0": 374,
+   "1": 150,
+   "2": 59,
+   "3": 61
+  },
+  "rho": 0.417,
+  "p": 1.5185207467116034e-28,
+  "monotone": true
+ },
+ "SIIIn_auc_mild_vs_normal": 0.689,
+ "subgroup": {
+  "thoracic": {
+   "auc": 0.777,
+   "lo": 0.656,
+   "hi": 0.887,
+   "n_pos": 23,
+   "n_neg": 83
+  },
+  "non_thoracic": {
+   "auc": 0.799,
+   "lo": 0.742,
+   "hi": 0.853,
+   "n_pos": 97,
+   "n_neg": 291
+  }
+ },
+ "group_medians": {
+  "SIIIn": {
+   "Mild": 0.0591,
+   "Moderate+": 0.0828,
+   "Normal": 0.0415
+  },
+  "upstroke": {
+   "Mild": 0.672,
+   "Moderate+": 0.72,
+   "Normal": 0.56
+  },
+  "alpha": {
+   "Mild": 18.8794,
+   "Moderate+": 13.03,
+   "Normal": 32.6589
+  },
+  "ETCO2": {
+   "Mild": 33.25,
+   "Moderate+": 33.5,
+   "Normal": 34.0
+  },
+  "plat_dur": {
+   "Mild": 2.704,
+   "Moderate+": 2.564,
+   "Normal": 2.608
+  },
+  "RR": {
+   "Mild": 13.0,
+   "Moderate+": 13.0,
+   "Normal": 14.0
+  },
+  "TVkg": {
+   "Mild": 6.5648,
+   "Moderate+": 6.2814,
+   "Normal": 7.0166
+  },
+  "Ckg": {
+   "Mild": 0.6702,
+   "Moderate+": 0.5619,
+   "Normal": 0.6749
+  },
+  "age": {
+   "Mild": 70.0,
+   "Moderate+": 65.5,
+   "Normal": 57.0
+  },
+  "bmi": {
+   "Mild": 23.4,
+   "Moderate+": 22.8,
+   "Normal": 23.1
+  },
+  "PIP": {
+   "Mild": 14.0,
+   "Moderate+": 16.0,
+   "Normal": 14.0
+  },
+  "nbreath": {
+   "Mild": 317.0,
+   "Moderate+": 340.5,
+   "Normal": 328.0
+  },
+  "win_s": {
+   "Mild": 1716.0,
+   "Moderate+": 1907.5,
+   "Normal": 1800.0
+  }
+ },
+ "dept_mix": {
+  "Mild": {
+   "General surgery": 116,
+   "Gynecology": 1,
+   "Thoracic surgery": 22,
+   "Urology": 11
+  },
+  "Moderate+": {
+   "General surgery": 91,
+   "Gynecology": 0,
+   "Thoracic surgery": 23,
+   "Urology": 6
+  },
+  "Normal": {
+   "General surgery": 273,
+   "Gynecology": 12,
+   "Thoracic surgery": 83,
+   "Urology": 6
+  }
+ },
+ "verdict": {
+  "c1_SIIIn_auc": "PASS",
+  "c2_delta_auc": "PASS",
+  "c3_dose": "PASS",
+  "c4_nonthoracic": "PASS",
+  "overall": "PASS"
+ },
+ "S2_fresh_mild_vs_fresh_normal": {
+  "auc": 0.682,
+  "n_mild": 186,
+  "n_normal": 374,
+  "mild_exclusions": {
+   "ok": 186,
+   "lt150_breaths": 26,
+   "pip_change_gt30": 25,
+   "no_window": 2,
+   "no_pip": 1
+  },
+  "median_SIIIn_fresh_mild": 0.0589
+ }
+}

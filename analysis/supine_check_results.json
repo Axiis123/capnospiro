@@ -1,0 +1,88 @@
+{
+ "rule": "W8_RULINGS.md 6b (fixed before any number was seen)",
+ "inputs": {
+  "analyse_exact.py": "4ffacc284bba82aa7b588b994f72d01b481782343b04b671202295c0a6fc951a",
+  "features": "56d6e6ab32700fc5fd403f5997c79dd209ba302f890dc366289a03b420c3d248",
+  "cases_table": "04888ad649112488f17539214d54f9b6bd1f28cd74f5e43704b22993320de484"
+ },
+ "gate_full_A3_raw": {
+  "auc": 0.796,
+  "lo": 0.748,
+  "hi": 0.843,
+  "n_pos": 120,
+  "n_neg": 3562
+ },
+ "gate_full_A3_z_report_only": {
+  "auc": 0.765,
+  "lo": 0.711,
+  "hi": 0.818,
+  "n_pos": 120,
+  "n_neg": 3560
+ },
+ "cases_table_rows": 6388,
+ "n_cases": 3682,
+ "n_position_missing_or_unjoined": 112,
+ "pct_position_missing_or_unjoined": 3.04,
+ "counts_by_position_report_only": {
+  "(missing)": {
+   "moderate+": 5,
+   "Normal": 107
+  },
+  "Left kidney": {
+   "moderate+": 0,
+   "Normal": 2
+  },
+  "Left lateral decubitus": {
+   "moderate+": 10,
+   "Normal": 304
+  },
+  "Lithotomy": {
+   "moderate+": 27,
+   "Normal": 679
+  },
+  "Prone": {
+   "moderate+": 1,
+   "Normal": 26
+  },
+  "Reverse Trendelenburg": {
+   "moderate+": 0,
+   "Normal": 37
+  },
+  "Right kidney": {
+   "moderate+": 0,
+   "Normal": 1
+  },
+  "Right lateral decubitus": {
+   "moderate+": 6,
+   "Normal": 321
+  },
+  "Sitting": {
+   "moderate+": 1,
+   "Normal": 3
+  },
+  "Supine": {
+   "moderate+": 69,
+   "Normal": 2057
+  },
+  "Trendelenburg": {
+   "moderate+": 1,
+   "Normal": 25
+  }
+ },
+ "supine_raw_SIIIn": {
+  "auc": 0.811,
+  "lo": 0.748,
+  "hi": 0.869,
+  "n_pos": 69,
+  "n_neg": 2057
+ },
+ "supine_z_SIIIn_report_only": {
+  "auc": 0.779,
+  "lo": 0.709,
+  "hi": 0.845,
+  "n_pos": 69,
+  "n_neg": 2056
+ },
+ "sentence": "A post hoc check in cases recorded as supine (69 positives) gave $\\SIII$ 0.811 [0.748, 0.869].",
+ "status": "ok"
+}

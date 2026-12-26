@@ -1,0 +1,14 @@
+{
+ "n_cases": 5836,
+ "n_cases_with_any_difference": 1,
+ "n_cases_with_flat_breath": 46,
+ "differences": [
+  {
+   "caseid": 4431,
+   "col": "alpha",
+   "new": 25.89734230710897,
+   "ref": 25.88560070202979,
+   "n_flat_breaths": 1
+  }
+ ]
+}

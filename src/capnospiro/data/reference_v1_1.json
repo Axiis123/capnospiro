@@ -1,0 +1,166 @@
+{
+ "name": "capnospiro reference set v1.1 (adults, amendment A3)",
+ "version": "1.1",
+ "source": "VitalDB (CC BY 4.0), api.vitaldb.net/cases downloaded 2026-11-30; usable Normal-spirometry ADULT (age >= 18 y) general-anaesthesia cases, Draeger Primus sidestream CO2 at 62.5 Hz",
+ "amendment": "A3 (AMENDMENT_A3_PROPOSED.md sha256 6821c7b3530e4672944fb0c4163715c4359d8db8b68de67b07c8c61474598b5c): age >= 18 y at surgery, all groups; nothing else changed",
+ "feature_code_sha256": "a6d2c68591d4e53d1bd8d34e7b5a8e3e6de68ff8fd68cd11ef4844bd73b46dc8",
+ "analysis_plan_sha256": "da75b0224ed3a37ca26d0427b038b19d1382267aa51d86cd31003cff4658fa9c",
+ "covariates": [
+  "age",
+  "age2",
+  "male",
+  "height",
+  "RR",
+  "TVkg"
+ ],
+ "covariate_definitions": {
+  "age": "years",
+  "age2": "(age-60)^2",
+  "male": "1 if sex==M else 0",
+  "height": "cm",
+  "RR": "Primus/RR_CO2 window median (breaths/min)",
+  "TVkg": "Primus/TV window median (mL) / predicted body weight (kg); PBW = (50 if male else 45.5) + 0.91*(height-152.4)"
+ },
+ "reference_equations": {
+  "SIIIn": {
+   "coef": {
+    "const": -0.16260814738245247,
+    "age": 0.0005183396787707052,
+    "age2": 2.6913100395237633e-07,
+    "male": 0.006668956444415072,
+    "height": 0.000523350779818622,
+    "RR": 0.004684645278562267,
+    "TVkg": 0.003865415454163806
+   },
+   "sd_ref": 0.016826439136458322,
+   "n": 3560,
+   "r2": 0.19980666949128356,
+   "winsor_1_99": [
+    0.007235347033124761,
+    0.1362417696294228
+   ]
+  },
+  "upstroke": {
+   "coef": {
+    "const": 0.6047524952598939,
+    "age": 0.0024031633903484214,
+    "age2": 3.670390864922348e-06,
+    "male": 0.03982350411967525,
+    "height": 0.00015944440179364188,
+    "RR": -0.009074691500460441,
+    "TVkg": -0.011951028396611479
+   },
+   "sd_ref": 0.07497287050039292,
+   "n": 3560,
+   "r2": 0.20377175670235825,
+   "winsor_1_99": [
+    0.4,
+    0.96
+   ]
+  },
+  "alpha": {
+   "coef": {
+    "const": 268.07471442692895,
+    "age": -0.6670667700638537,
+    "age2": 0.002178202919578376,
+    "male": -8.542792328818194,
+    "height": -0.633514109478142,
+    "RR": -3.8813489786523663,
+    "TVkg": -4.177611193121605
+   },
+   "sd_ref": 18.207889683672516,
+   "n": 3560,
+   "r2": 0.21747354098386618,
+   "winsor_1_99": [
+    6.021497924671797,
+    154.2324364611202
+   ]
+  }
+ },
+ "reference_equations_note": "OLS of the 1/99-winsorised feature on the covariates in all usable ADULT Normal cases with complete covariates (n=3,560); sd_ref = 1.4826*MAD of residuals; z = (x - pred)/sd_ref; x is not clipped. MAD-z is NOT calibrated (heavy-tailed residuals): use the centile lines for cut-offs.",
+ "centiles": {
+  "pooled": {
+   "0.05": {
+    "Intercept": 0.007404486932387889,
+    "age": 0.0001547419909814007,
+    "age2": -3.5052867136029986e-06
+   },
+   "0.5": {
+    "Intercept": 0.02289875127738076,
+    "age": 0.0003174378927986172,
+    "age2": -2.9473343280796115e-06
+   },
+   "0.95": {
+    "Intercept": 0.04611905395062736,
+    "age": 0.0008642121840228245,
+    "age2": 3.892558744585534e-06
+   },
+   "n": 3562
+  },
+  "men": {
+   "0.05": {
+    "Intercept": 0.016506588787914736,
+    "age": 5.723464081466616e-05,
+    "age2": -4.043943130287022e-06
+   },
+   "0.5": {
+    "Intercept": 0.03307803861811668,
+    "age": 0.00022747547024808143,
+    "age2": -2.176898089358507e-06
+   },
+   "0.95": {
+    "Intercept": 0.06414775173084293,
+    "age": 0.0007512365428729887,
+    "age2": -4.660814872266492e-07
+   },
+   "n": 1681
+  },
+  "women": {
+   "0.05": {
+    "Intercept": 0.0038531866970657022,
+    "age": 0.00018366236904143686,
+    "age2": -1.4405594180192111e-06
+   },
+   "0.5": {
+    "Intercept": 0.016092071518959267,
+    "age": 0.00036011706127161123,
+    "age2": -1.8888444284523842e-06
+   },
+   "0.95": {
+    "Intercept": 0.047644265638155305,
+    "age": 0.0006517030839212636,
+    "age2": -8.39367944617971e-06
+   },
+   "n": 1881
+  }
+ },
+ "centiles_note": "Linear quantile regression (statsmodels QuantReg, max_iter=5000) of raw SIIIn on age and (age-60)^2 in all usable ADULT Normal cases (n=3,562), by sex and pooled (FULL_COHORT_PLAN.md 4.3).",
+ "reference_covariate_range_p1_p99": {
+  "age": [
+   21.0,
+   84.0
+  ],
+  "height": [
+   143.8,
+   181.339
+  ],
+  "RR": [
+   10.0,
+   18.0
+  ],
+  "TVkg": [
+   4.775,
+   10.92
+  ]
+ },
+ "normal_ventilator_IQR": {
+  "RR": [
+   12.0,
+   15.0
+  ],
+  "TVkg": [
+   6.1832104137803565,
+   8.065647419172496
+  ]
+ }
+}

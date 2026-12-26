@@ -1,0 +1,224 @@
+{
+ "version": "v11",
+ "exclusions": {
+  "Mild": {
+   "lt150_breaths": 26,
+   "no_pip": 3,
+   "no_window": 1,
+   "ok": 150,
+   "pip_change_gt30": 20
+  },
+  "Moderate+": {
+   "lt150_breaths": 29,
+   "no_pip": 0,
+   "no_window": 0,
+   "ok": 120,
+   "pip_change_gt30": 11
+  },
+  "Normal": {
+   "lt150_breaths": 57,
+   "no_pip": 0,
+   "no_window": 4,
+   "ok": 397,
+   "pip_change_gt30": 42
+  }
+ },
+ "usable": {
+  "Normal": 397,
+  "Mild": 150,
+  "Moderate+": 120
+ },
+ "SIIIn_auc": {
+  "auc": 0.792,
+  "lo": 0.742,
+  "hi": 0.843,
+  "n_pos": 120,
+  "n_neg": 397
+ },
+ "model_auc": {
+  "age": {
+   "auc": 0.677,
+   "lo": 0.626,
+   "hi": 0.727,
+   "n_pos": 120,
+   "n_neg": 397
+  },
+  "demographics": {
+   "auc": 0.8,
+   "lo": 0.757,
+   "hi": 0.839,
+   "n_pos": 120,
+   "n_neg": 397
+  },
+  "capno_vent": {
+   "auc": 0.856,
+   "lo": 0.823,
+   "hi": 0.889,
+   "n_pos": 120,
+   "n_neg": 397
+  },
+  "combined": {
+   "auc": 0.879,
+   "lo": 0.847,
+   "hi": 0.91,
+   "n_pos": 120,
+   "n_neg": 397
+  }
+ },
+ "delta_combined_minus_demo": {
+  "delta": 0.078,
+  "lo": 0.047,
+  "hi": 0.114
+ },
+ "delta_SIIIn_raw_vs_age": {
+  "delta": 0.115,
+  "lo": 0.046,
+  "hi": 0.181
+ },
+ "feature_auc_univariate": {
+  "SIIIn": 0.792,
+  "upstroke": 0.809,
+  "alpha": 0.19,
+  "ETCO2": 0.517,
+  "plat_dur": 0.442,
+  "RR": 0.528,
+  "TVkg": 0.353,
+  "Ckg": 0.297,
+  "age": 0.677,
+  "bmi": 0.445,
+  "PIP": 0.613
+ },
+ "dose": {
+  "median_by_group": {
+   "Mild": 0.0591,
+   "Moderate+": 0.0828,
+   "Normal": 0.041
+  },
+  "median_by_ordinal": {
+   "0": 0.041,
+   "1": 0.0591,
+   "2": 0.0749,
+   "3": 0.0947
+  },
+  "n_by_ordinal": {
+   "0": 397,
+   "1": 150,
+   "2": 59,
+   "3": 61
+  },
+  "rho": 0.426,
+  "p": 9.45801529666624e-31,
+  "monotone": true
+ },
+ "SIIIn_auc_mild_vs_normal": 0.697,
+ "subgroup": {
+  "thoracic": {
+   "auc": 0.738,
+   "lo": 0.597,
+   "hi": 0.858,
+   "n_pos": 23,
+   "n_neg": 58
+  },
+  "non_thoracic": {
+   "auc": 0.802,
+   "lo": 0.742,
+   "hi": 0.857,
+   "n_pos": 97,
+   "n_neg": 339
+  }
+ },
+ "group_medians": {
+  "SIIIn": {
+   "Mild": 0.0591,
+   "Moderate+": 0.0828,
+   "Normal": 0.041
+  },
+  "upstroke": {
+   "Mild": 0.672,
+   "Moderate+": 0.72,
+   "Normal": 0.56
+  },
+  "alpha": {
+   "Mild": 18.8794,
+   "Moderate+": 13.03,
+   "Normal": 34.2679
+  },
+  "ETCO2": {
+   "Mild": 33.25,
+   "Moderate+": 33.5,
+   "Normal": 33.0
+  },
+  "plat_dur": {
+   "Mild": 2.704,
+   "Moderate+": 2.564,
+   "Normal": 2.64
+  },
+  "RR": {
+   "Mild": 13.0,
+   "Moderate+": 13.0,
+   "Normal": 13.0
+  },
+  "TVkg": {
+   "Mild": 6.5648,
+   "Moderate+": 6.2814,
+   "Normal": 7.0808
+  },
+  "Ckg": {
+   "Mild": 0.6702,
+   "Moderate+": 0.5619,
+   "Normal": 0.6824
+  },
+  "age": {
+   "Mild": 70.0,
+   "Moderate+": 65.5,
+   "Normal": 58.0
+  },
+  "bmi": {
+   "Mild": 23.4,
+   "Moderate+": 22.8,
+   "Normal": 23.4
+  },
+  "PIP": {
+   "Mild": 14.0,
+   "Moderate+": 16.0,
+   "Normal": 14.0
+  },
+  "nbreath": {
+   "Mild": 317.0,
+   "Moderate+": 340.5,
+   "Normal": 317.0
+  },
+  "win_s": {
+   "Mild": 1716.0,
+   "Moderate+": 1907.5,
+   "Normal": 1710.0
+  }
+ },
+ "dept_mix": {
+  "Mild": {
+   "General surgery": 116,
+   "Gynecology": 1,
+   "Thoracic surgery": 22,
+   "Urology": 11
+  },
+  "Moderate+": {
+   "General surgery": 91,
+   "Gynecology": 0,
+   "Thoracic surgery": 23,
+   "Urology": 6
+  },
+  "Normal": {
+   "General surgery": 310,
+   "Gynecology": 22,
+   "Thoracic surgery": 58,
+   "Urology": 7
+  }
+ },
+ "verdict": {
+  "c1_SIIIn_auc": "PASS",
+  "c2_delta_auc": "IN-BETWEEN",
+  "c3_dose": "PASS",
+  "c4_nonthoracic": "PASS",
+  "overall": "IN-BETWEEN"
+ }
+}

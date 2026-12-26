@@ -1,0 +1,164 @@
+{
+ "name": "capnospiro reference set v1.0",
+ "source": "VitalDB (CC BY 4.0), api.vitaldb.net/cases downloaded 2026-11-30; usable Normal-spirometry general-anaesthesia cases, Draeger Primus sidestream CO2 at 62.5 Hz",
+ "feature_code_sha256": "a6d2c68591d4e53d1bd8d34e7b5a8e3e6de68ff8fd68cd11ef4844bd73b46dc8",
+ "analysis_plan_sha256": "da75b0224ed3a37ca26d0427b038b19d1382267aa51d86cd31003cff4658fa9c",
+ "covariates": [
+  "age",
+  "age2",
+  "male",
+  "height",
+  "RR",
+  "TVkg"
+ ],
+ "covariate_definitions": {
+  "age": "years",
+  "age2": "(age-60)^2",
+  "male": "1 if sex==M else 0",
+  "height": "cm",
+  "RR": "Primus/RR_CO2 window median (breaths/min)",
+  "TVkg": "Primus/TV window median (mL) / predicted body weight (kg); PBW = (50 if male else 45.5) + 0.91*(height-152.4)"
+ },
+ "reference_equations": {
+  "SIIIn": {
+   "coef": {
+    "const": -0.058261145058009604,
+    "age": 0.00044894910743860085,
+    "age2": 2.397969882436961e-06,
+    "male": 0.008746319843584696,
+    "height": 0.00010454400024399019,
+    "RR": 0.004023802403555278,
+    "TVkg": 0.0004102353082824549
+   },
+   "sd_ref": 0.018405691987621046,
+   "n": 3599,
+   "r2": 0.17427063886240768,
+   "winsor_1_99": [
+    0.007222848723529761,
+    0.13657479174731588
+   ]
+  },
+  "upstroke": {
+   "coef": {
+    "const": 0.45551924210035416,
+    "age": 0.0024499639443526324,
+    "age2": 1.4654288057115066e-05,
+    "male": 0.04729326833943054,
+    "height": 0.00023626623431986207,
+    "RR": -0.00546411138011245,
+    "TVkg": -0.0008499657049160643
+   },
+   "sd_ref": 0.07708465723031138,
+   "n": 3599,
+   "r2": 0.18947117017022053,
+   "winsor_1_99": [
+    0.4,
+    0.96
+   ]
+  },
+  "alpha": {
+   "coef": {
+    "const": 135.87338619839863,
+    "age": -0.5756673597396336,
+    "age2": -0.001677804826310747,
+    "male": -11.792541783108124,
+    "height": -0.07454875960032842,
+    "RR": -3.1585760683440887,
+    "TVkg": -0.18430400392423352
+   },
+   "sd_ref": 19.028345943936362,
+   "n": 3599,
+   "r2": 0.18027168706178587,
+   "winsor_1_99": [
+    5.8427603069682625,
+    153.30340293766145
+   ]
+  }
+ },
+ "reference_equations_note": "OLS of the 1/99-winsorised feature on the covariates in all usable Normal cases with complete covariates (n=3,599); sd_ref = 1.4826*MAD of residuals; z = (x - pred)/sd_ref; x is not clipped. MAD-z is NOT calibrated: in Normal, z >= 1.645 flags 9.9% (cross-fitted), not 5%. Use the centile lines for cut-offs.",
+ "centiles": {
+  "pooled": {
+   "0.05": {
+    "Intercept": 0.006514440773934454,
+    "age": 0.0001648555924391306,
+    "age2": -2.0664434280869164e-06
+   },
+   "0.5": {
+    "Intercept": 0.020526364494511302,
+    "age": 0.00034490255999494745,
+    "age2": 7.794460969419801e-07
+   },
+   "0.95": {
+    "Intercept": 0.039299413106072795,
+    "age": 0.0009524824863960739,
+    "age2": 1.829489337551673e-05
+   },
+   "n": 3601
+  },
+  "men": {
+   "0.05": {
+    "Intercept": 0.016475292680288297,
+    "age": 5.6765369211559745e-05,
+    "age2": -3.8089880670412737e-06
+   },
+   "0.5": {
+    "Intercept": 0.03296369382496091,
+    "age": 0.0002288833015012551,
+    "age2": -2.1667424465823444e-06
+   },
+   "0.95": {
+    "Intercept": 0.061678087014039824,
+    "age": 0.0007898891479522984,
+    "age2": 2.6032750739311177e-06
+   },
+   "n": 1692
+  },
+  "women": {
+   "0.05": {
+    "Intercept": 0.0038582253982534956,
+    "age": 0.00018280618473090414,
+    "age2": -1.2913431611523016e-06
+   },
+   "0.5": {
+    "Intercept": 0.013172561582523681,
+    "age": 0.0003912385124267358,
+    "age2": 2.932639315299771e-06
+   },
+   "0.95": {
+    "Intercept": 0.043038201251062225,
+    "age": 0.0006663342644580711,
+    "age2": 1.7695016437659447e-05
+   },
+   "n": 1909
+  }
+ },
+ "centiles_note": "Linear quantile regression (statsmodels QuantReg, max_iter=5000) of raw SIIIn on age and (age-60)^2 in all usable Normal cases, by sex and pooled (FULL_COHORT_PLAN.md 4.3). The sex-specific 0.95 lines agree with full_cohort_results.json to <1e-7; other lines to <=1.2e-4 in the intercept (IRLS convergence).",
+ "reference_covariate_range_p1_p99": {
+  "age": [
+   17.0,
+   84.0
+  ],
+  "height": [
+   141.1,
+   181.3
+  ],
+  "RR": [
+   10.0,
+   18.0
+  ],
+  "TVkg": [
+   4.617,
+   11.066
+  ]
+ },
+ "normal_ventilator_IQR": {
+  "RR": [
+   12.0,
+   15.0
+  ],
+  "TVkg": [
+   6.178369528281488,
+   8.060882190957793
+  ]
+ }
+}

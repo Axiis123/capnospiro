@@ -1,0 +1,19 @@
+section,analysis,n_pos_neg,in_tex,SIIIn,demographics,combined,delta,source,z_SIIIn,sens,nda_not_flagged,ppv,npv,ppv_pool_prev,npv_pool_prev,pct_flagged_nda,pct_flagged_mild,pct_flagged_restrictive
+A,Pilot 7e (v1.1 block),120/397,True,"0.792 [0.742, 0.843]",0.800,0.879,"+0.078 [0.047, 0.114]",IEEE2027.md 7e,,,,,,,,,,
+A,Control re-sample 7f (R1 block),120/374,True,"0.786 [0.733, 0.837]",0.785,0.869,"+0.085 [0.049, 0.120]",IEEE2027.md 7f,0.754,,,,,,,,,
+B,Full cohort,"120/3,562",True,"0.796 [0.748, 0.843]","0.790 [0.749, 0.827]","0.879 [0.850, 0.908]","+0.088 [0.059, 0.121]",full_cohort_results.json main,"0.765 [0.711, 0.818]",,,,,,,,,
+B,Men,"101/1,681",True,"0.749 [0.691, 0.804]",0.708,0.834,"+0.126 [0.087, 0.168]",full_cohort_results.json,0.745,,,,,,,,,
+B,Women,"19/1,881",True,"0.864 [0.760, 0.941]",0.747,0.894,"+0.147 [0.039, 0.265]",full_cohort_results.json,0.865,,,,,,,,,
+B,Thoracic surgery,23/627,True,"0.753 [0.630, 0.860]",0.708,0.745,"+0.036 [−0.031, 0.109]",full_cohort_results.json,0.747,,,,,,,,,
+B,Non-thoracic surgery,"97/2,935",True,"0.809 [0.754, 0.858]",0.831,0.910,"+0.079 [0.050, 0.110]",full_cohort_results.json,0.773,,,,,,,,,
+B,Ventilator RR and TV/kg within Normal IQR,"40/1,323",True,"0.837 [0.761, 0.904]",0.816,0.865,"+0.049 [0.019, 0.081]",full_cohort_results.json,0.798,,,,,,,,,
+B,"Timing and PEEP (RR, TV/kg, ETCO2, Te, I:E, PEEP) in both models; z refitted","120/3,562",True,,"0.791 [0.751, 0.829]","0.874 [0.844, 0.904]","+0.083 [0.052, 0.115]",posthoc_w9_results.json,"0.764 [0.711, 0.819]",,,,,,,,,
+B,"Ventilator settings (RR, TV/kg, ETCO2) added to both models","120/3,562",False,,0.793,0.875,"+0.082 [0.051, 0.115]",6.4 leakage,,,,,,,,,,
+B,Leakage: settings alone; demographics + settings vs demographics,"120/3,562",False,"settings alone 0.637 [0.587, 0.686]","0.790 [0.749, 0.827]","0.793 [0.753, 0.832]","+0.003 [−0.007, 0.014]",6.4 leakage (slotLeak),,,,,,,,,,
+B,>=50 valid breaths,"145/4,141",False,"0.803 [0.757, 0.842]",0.791,0.879,"+0.088 [0.061, 0.117]",full_cohort_results.json,0.775,,,,,,,,,
+B,PIP-stability rule removed,"131/4,015",False,"0.782 [0.733, 0.827]",0.781,0.863,"+0.083 [0.052, 0.113]",full_cohort_results.json,0.755,,,,,,,,,
+C,Mild vs NDA,"336/3,562",True,"0.700 [0.671, 0.727]",,,,full_cohort_results.json,"0.635 [0.603, 0.667]",,,,,,,,,
+C,Restrictive vs NDA,"224/3,562",True,"0.461 [0.422, 0.505]",,,,full_cohort_results.json,"0.454 [0.415, 0.496]",,,,,,,,,
+C,Moderate+ vs Restrictive,120/224,False,"0.810 [0.757, 0.858]",,,,full_cohort_results.json,"0.781 [0.723, 0.834]",,,,,,,,,
+D,z_1645,"120/3,560",True,,,,,operating_point_results.json,,"0.508 [0.417, 0.592]","0.890 [0.879, 0.900]","0.134 [0.112, 0.157]","0.982 [0.978, 0.985]","0.135 [0.112, 0.158]","0.982 [0.978, 0.985]","11.0 [9.9, 12.1]","26.5 [21.7, 31.2]","9.8 [5.8, 13.4]"
+D,centile_p95,"120/3,562",True,,,,,operating_point_results.json,,"0.325 [0.242, 0.408]","0.949 [0.942, 0.956]","0.177 [0.134, 0.220]","0.977 [0.974, 0.979]","0.178 [0.135, 0.220]","0.976 [0.974, 0.979]","5.1 [4.4, 5.8]","10.1 [6.8, 13.4]","5.8 [2.7, 8.9]"

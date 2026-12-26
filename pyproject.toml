@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capnospiro"
+version = "1.1.0"
+description = "Capnogram adjustment equations, age/sex centiles and an airflow-obstruction case-finding flag from the routine anaesthesia sidestream capnogram"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Caden Neo Yi Kang"}, {name = "Neil Sun Yue Kun"}]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "pandas>=1.4"]
+keywords = ["capnography", "spirometry", "COPD", "anaesthesia", "VitalDB", "centiles"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Intended Audience :: Science/Research",
+]
+
+[project.optional-dependencies]
+vitaldb = ["vitaldb>=1.4"]
+test = ["pytest>=7", "vitaldb>=1.4"]
+
+[project.scripts]
+capnospiro = "capnospiro.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+capnospiro = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "network: downloads VitalDB cases (skipped if offline)",
+  "slow: re-extracts all 5,836 cases (~10-15 min with 10 threads); run with CAPNOSPIRO_FULL=1",
+]

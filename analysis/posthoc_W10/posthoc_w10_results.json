@@ -1,0 +1,101 @@
+{
+ "plan_sha256": "7cc558800c6fd82ba64033e70381eb6e77fa415b69cd6c5cf9f4707655abab76",
+ "approved": "both authors, 2026-12-24 08:13 UTC",
+ "inputs": {
+  "analyse_exact.py": "4ffacc284bba82aa7b588b994f72d01b481782343b04b671202295c0a6fc951a",
+  "analyse_full.py": "5ad710dc8f8fb005b9566d2354b8cbbf7fc72b5af23c95b478fd3fea5eff1f79",
+  "full_cohort_features_A3.csv": "56d6e6ab32700fc5fd403f5997c79dd209ba302f890dc366289a03b420c3d248"
+ },
+ "model": "claude-opus-5-6",
+ "gate_calls": 4,
+ "gate": {
+  "auc": 0.796,
+  "lo": 0.748,
+  "hi": 0.843,
+  "n_pos": 120,
+  "n_neg": 3562
+ },
+ "gate_models": {
+  "demographics": {
+   "auc": 0.79,
+   "lo": 0.749,
+   "hi": 0.827,
+   "n_pos": 120,
+   "n_neg": 3562
+  },
+  "combined": {
+   "auc": 0.879,
+   "lo": 0.85,
+   "hi": 0.908,
+   "n_pos": 120,
+   "n_neg": 3562
+  },
+  "delta": {
+   "delta": 0.088,
+   "lo": 0.059,
+   "hi": 0.121
+  }
+ },
+ "refz_check_max_abs_diff": 1.7763568394002505e-15,
+ "missing_terms": {
+  "z_SIIIn": 2,
+  "z_upstroke": 2,
+  "z_alpha": 2,
+  "Ckg": 1
+ },
+ "S1": {
+  "added": [
+   "z_SIIIn"
+  ],
+  "auc": {
+   "auc": 0.864,
+   "lo": 0.827,
+   "hi": 0.898,
+   "n_pos": 120,
+   "n_neg": 3562
+  },
+  "delta": {
+   "delta": 0.074,
+   "lo": 0.042,
+   "hi": 0.108
+  }
+ },
+ "S2": {
+  "added": [
+   "z_SIIIn",
+   "z_upstroke",
+   "z_alpha"
+  ],
+  "auc": {
+   "auc": 0.864,
+   "lo": 0.827,
+   "hi": 0.898,
+   "n_pos": 120,
+   "n_neg": 3562
+  },
+  "delta": {
+   "delta": 0.074,
+   "lo": 0.041,
+   "hi": 0.109
+  }
+ },
+ "S3": {
+  "added": [
+   "Ckg"
+  ],
+  "auc": {
+   "auc": 0.828,
+   "lo": 0.791,
+   "hi": 0.865,
+   "n_pos": 120,
+   "n_neg": 3562
+  },
+  "delta": {
+   "delta": 0.038,
+   "lo": 0.013,
+   "hi": 0.062
+  }
+ },
+ "S2_interval_includes_0": false,
+ "status": "ok"
+}

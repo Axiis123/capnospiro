@@ -1,0 +1,33 @@
+{
+ "fig1_n": {
+  "Normal": 3562,
+  "Mild": 336,
+  "Restrictive": 224,
+  "MixSev": 61,
+  "Moderate": 59
+ },
+ "fig1_max_abs_diff_vs_normal_in_window": {
+  "Mild": 0.0345,
+  "Moderate": 0.0497,
+  "MixSev": 0.0469,
+  "Restrictive": 0.0077
+ },
+ "fig2A_median_SIIIn_x100": {
+  "Normal": 4.0,
+  "Mild": 5.91,
+  "Moderate": 7.49,
+  "MixSev": 9.47,
+  "Restrictive": 3.77
+ },
+ "fig2_values_above_ymax": 3,
+ "fig2_Men_flagged": [
+  29,
+  101
+ ],
+ "fig2_Men_normal_n": 1681,
+ "fig2_Women_flagged": [
+  10,
+  19
+ ],
+ "fig2_Women_normal_n": 1881
+}
